@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { getDefaultRouteForRole, useAuth } from "@/hooks/useAuth"
+import { useSlowRequestNotice } from "@/hooks/useSlowRequestNotice"
 import { login } from "@/services/authService"
 
 export function LoginPage() {
@@ -13,6 +14,7 @@ export function LoginPage() {
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const slowNotice = useSlowRequestNotice(submitting)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -89,6 +91,13 @@ export function LoginPage() {
             >
               {submitting ? "Signing in..." : "Login"}
             </Button>
+
+            {slowNotice ? (
+              <p className="text-center text-xs text-slate-600">
+                Waking up the backend server — first request after idle can take
+                up to 50 seconds.
+              </p>
+            ) : null}
 
             <p className="text-center text-sm text-slate-600">
               New PG business?{" "}

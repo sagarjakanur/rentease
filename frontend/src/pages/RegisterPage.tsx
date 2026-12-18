@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { getDefaultRouteForRole, useAuth } from "@/hooks/useAuth"
+import { useSlowRequestNotice } from "@/hooks/useSlowRequestNotice"
 import { registerBusiness } from "@/services/authService"
 
 export function RegisterPage() {
@@ -16,6 +17,7 @@ export function RegisterPage() {
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const slowNotice = useSlowRequestNotice(submitting)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -151,6 +153,13 @@ export function RegisterPage() {
             >
               {submitting ? "Creating account..." : "Create Business Account"}
             </Button>
+
+            {slowNotice ? (
+              <p className="text-center text-xs text-slate-600">
+                Waking up the backend server — first request after idle can take
+                up to 50 seconds.
+              </p>
+            ) : null}
 
             <p className="text-center text-sm text-slate-600">
               Already registered?{" "}
